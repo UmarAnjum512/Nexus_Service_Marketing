@@ -1,0 +1,173 @@
+﻿@model IEnumerable<Nexus_Service_Marketing.Models.Payment>
+@{
+    Layout = "~/Views/Shared/_Employee_Layout.cshtml";
+    ViewData["Title"] = "Employee Dashboard";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+<style>
+    .dashboard-container { background-color: #f4f6f9; padding: 25px; min-height: 100vh; font-family: 'Segoe UI', sans-serif; }
+    
+    .stat-card {
+        background: #fff; border-radius: 12px; padding: 22px; border: none;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05); height: 100%; transition: transform 0.3s ease;
+    }
+    .stat-card:hover { transform: translateY(-5px); }
+
+    .icon-box {
+        width: 48px; height: 48px; border-radius: 10px; display: flex;
+        align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 15px;
+    }
+
+    .bg-nexus-navy { background: rgba(26, 35, 126, 0.1); color: #1a237e; }
+    .bg-nexus-red { background: rgba(211, 47, 47, 0.1); color: #d32f2f; }
+    .bg-nexus-green { background: rgba(46, 125, 50, 0.1); color: #2e7d32; }
+    .bg-nexus-amber { background: rgba(255, 193, 7, 0.1); color: #ffa000; }
+
+    .stat-val { font-size: 1.7rem; font-weight: 800; color: #2d3436; margin: 0; }
+    .stat-label { font-size: 0.75rem; color: #636e72; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .nexus-box { background: #fff; border-radius: 15px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #edf2f7; }
+    .table thead th { background-color: #f8f9fa; color: #7f8c8d; font-size: 0.7rem; text-transform: uppercase; border-bottom: 2px solid #edf2f7; }
+    .status-pill { padding: 4px 10px; border-radius: 50px; font-size: 0.7rem; font-weight: 700; }
+</style>
+
+<div class="dashboard-container">
+    <div class="mb-4">
+        <h3 class="fw-bold" style="color: #1a237e;">Performance Console</h3>
+        <p class="text-muted">Welcome back! Here's a summary of your operations.</p>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md">
+            <div class="stat-card">
+                <div class="icon-box bg-nexus-navy"><i class="fa-solid fa-user-group"></i></div>
+                <p class="stat-label">Total Customers</p>
+                <h3 class="stat-val">@ViewBag.TotalCustomers</h3>
+            </div>
+        </div>
+        <div class="col-md">
+            <div class="stat-card">
+                <div class="icon-box bg-nexus-navy"><i class="fa-solid fa-file-contract"></i></div>
+                <p class="stat-label">Total Orders</p>
+                <h3 class="stat-val">@ViewBag.TotalOrders</h3>
+            </div>
+        </div>
+        <div class="col-md">
+            <div class="stat-card">
+                <div class="icon-box bg-nexus-amber"><i class="fa-solid fa-spinner"></i></div>
+                <p class="stat-label">Pending Orders</p>
+                <h3 class="stat-val">@ViewBag.PendingOrders</h3>
+            </div>
+        </div>
+        <div class="col-md">
+            <div class="stat-card">
+                <div class="icon-box bg-nexus-red"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                <p class="stat-label">Unpaid Bills</p>
+                <h3 class="stat-val">@ViewBag.PendingBills</h3>
+            </div>
+        </div>
+        <div class="col-md" style="min-width: 200px;">
+            <div class="stat-card text-success border-bottom border-3 border-success">
+                <div class="icon-box bg-nexus-green"><i class="fa-solid fa-sack-dollar"></i></div>
+                <p class="stat-label">Payments Verified</p>
+                <h3 class="stat-val">Rs. @ViewBag.TotalPayments.ToString("N0")</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <div class="nexus-box">
+                <h6 class="fw-bold mb-4 text-navy"><i class="fa-solid fa-chart-bar me-2"></i>Revenue Analysis (Weekly)</h6>
+                <div id="revenueBarChart"></div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="nexus-box">
+                <h6 class="fw-bold mb-4 text-navy"><i class="fa-solid fa-chart-line me-2"></i>Order Growth Trends</h6>
+                <div id="orderLineChart"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="nexus-box h-100">
+                <h6 class="fw-bold mb-4 text-navy"><i class="fa-solid fa-chart-pie me-2"></i>Order Distribution</h6>
+                <div id="orderChart"></div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="nexus-box h-100">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h6 class="fw-bold mb-0 text-navy">Recent Payments</h6>
+                    <a asp-action="AllPayments" class="btn btn-sm btn-outline-primary border-0 fw-bold">View All</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var p in Model)
+                            {
+                                <tr>
+                                    <td class="small text-muted">@p.PaymentDate.ToString("dd MMM")</td>
+                                    <td><div class="fw-bold" style="font-size: 0.85rem;">@p.Bill.Order.Customer.FullName</div></td>
+                                    <td class="fw-bold text-dark">Rs. @p.PaidAmount.ToString("N0")</td>
+                                    <td>
+                                        <span class="status-pill @(p.Status == "Verified" ? "bg-nexus-green text-success" : "bg-nexus-amber text-warning")">
+                                            @p.Status
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 1. Donut Chart (Existing)
+    var donutOptions = {
+        series: [@ViewBag.PendingOrders, @(ViewBag.TotalOrders - ViewBag.PendingOrders)],
+        chart: { type: 'donut', height: 280 },
+        labels: ['Pending', 'Completed'],
+        colors: ['#ffa000', '#1a237e'],
+        legend: { position: 'bottom' },
+        plotOptions: { pie: { donut: { size: '65%', labels: { show: true, total: { show: true, label: 'Total' } } } } }
+    };
+    new ApexCharts(document.querySelector("#orderChart"), donutOptions).render();
+
+    // 2. Bar Chart (Revenue)
+    var barOptions = {
+        series: [{ name: 'Revenue', data: @Html.Raw(Json.Serialize(ViewBag.RevenueData)) }],
+        chart: { type: 'bar', height: 250, toolbar: { show: false } },
+        plotOptions: { bar: { borderRadius: 4, columnWidth: '50%' } },
+        colors: ['#2e7d32'],
+        xaxis: { categories: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] }
+    };
+    new ApexCharts(document.querySelector("#revenueBarChart"), barOptions).render();
+
+    // 3. Line Chart (Orders)
+    var lineOptions = {
+        series: [{ name: 'New Orders', data: @Html.Raw(Json.Serialize(ViewBag.OrderTrends)) }],
+        chart: { type: 'line', height: 250, toolbar: { show: false }, zoom: { enabled: false } },
+        stroke: { curve: 'smooth', width: 3 },
+        colors: ['#1a237e'],
+        xaxis: { categories: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] },
+        markers: { size: 4 }
+    };
+    new ApexCharts(document.querySelector("#orderLineChart"), lineOptions).render();
+</script>

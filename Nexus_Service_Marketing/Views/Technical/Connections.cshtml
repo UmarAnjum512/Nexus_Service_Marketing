@@ -1,0 +1,175 @@
+﻿@{
+    Layout = "~/Views/Shared/_Technical_Layout.cshtml";
+}
+@model IEnumerable<Connection>
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark m-0">Active Connections</h2>
+            <p class="text-muted small">Manage and monitor all ISP network connections</p>
+        </div>
+        <button class="btn btn-outline-primary btn-sm">
+            <i class="fa-solid fa-download me-1"></i> Export Report
+        </button>
+    </div>
+
+    <div class="nexus-card">
+        <div class="table-responsive">
+            <table class="table nexus-table align-middle">
+                <thead>
+                    <tr>
+                        <th><i class="fa-solid fa-fingerprint me-2"></i>Conn ID</th>
+                        <th><i class="fa-solid fa-cart-shopping me-2"></i>Order ID</th>
+                        <th><i class="fa-solid fa-signal me-2"></i>Status</th>
+                        <th><i class="fa-solid fa-calendar-day me-2"></i>Activated Date</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var c in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold text-primary">#@c.ConnectionId</td>
+                            <td>ORD-@c.OrderId</td>
+                            <td>
+                                @if (c.Status == "Active")
+                                {
+                                    <span class="badge badge-nexus-success">Active</span>
+                                }
+                                else if (c.Status == "TempInactive")
+                                {
+                                    <span class="badge badge-nexus-warning">Temp Inactive</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-nexus-danger">@c.Status</span>
+                                }
+                            </td>
+                            <td class="text-muted">@c.ActivatedDate.ToString("dd MMM yyyy")</td>
+                            <td class="text-center">
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a asp-action="ChangeConnectionStatus"
+                                       asp-route-id="@c.ConnectionId"
+                                       asp-route-status="TempInactive"
+                                       class="nexus-action-btn btn-warning-soft"
+                                       title="Set Temporary Inactive">
+                                        <i class="fa-solid fa-pause"></i>
+                                    </a>
+
+                                    <a asp-action="ChangeConnectionStatus"
+                                       asp-route-id="@c.ConnectionId"
+                                       asp-route-status="PermanentInactive"
+                                       class="nexus-action-btn btn-danger-soft"
+                                       title="Set Permanent Inactive">
+                                        <i class="fa-solid fa-stop-circle"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Card Container */
+    .nexus-card {
+        background: #ffffff;
+        border-radius: 15px;
+        border: 1px solid #eef0f2;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        padding: 20px;
+    }
+
+    /* Table Styling */
+    .nexus-table {
+        margin-bottom: 0;
+        border-collapse: separate;
+        border-spacing: 0 10px;
+    }
+
+        .nexus-table thead th {
+            background: #f8f9fa;
+            color: #495057;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            padding: 15px;
+            border: none;
+        }
+
+        .nexus-table tbody tr {
+            transition: transform 0.2s ease;
+        }
+
+        .nexus-table tbody td {
+            padding: 15px;
+            background: #fff;
+            border-top: 1px solid #f1f3f5;
+            border-bottom: 1px solid #f1f3f5;
+        }
+
+    /* Status Badges */
+    .badge-nexus-success {
+        background: #e6fffa;
+        color: #00b894;
+        border: 1px solid #b2f5ea;
+    }
+
+    .badge-nexus-warning {
+        background: #fffaf0;
+        color: #f6ad55;
+        border: 1px solid #feebc8;
+    }
+
+    .badge-nexus-danger {
+        background: #fff5f5;
+        color: #fc8181;
+        border: 1px solid #fed7d7;
+    }
+
+    /* Action Buttons Soft Style */
+    .nexus-action-btn {
+        width: 35px;
+        height: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: 0.3s;
+        border: none;
+    }
+
+    .btn-warning-soft {
+        background: #fff9db;
+        color: #f08c00;
+    }
+
+        .btn-warning-soft:hover {
+            background: #f08c00;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+    .btn-danger-soft {
+        background: #fff5f5;
+        color: #e03131;
+    }
+
+        .btn-danger-soft:hover {
+            background: #e03131;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+    /* Empty State handling */
+    .table-responsive {
+        scrollbar-width: thin;
+        scrollbar-color: #dee2e6 #fff;
+    }
+</style>

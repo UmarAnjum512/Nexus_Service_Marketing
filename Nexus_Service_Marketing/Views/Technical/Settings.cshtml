@@ -1,0 +1,177 @@
+﻿@{
+    Layout = "~/Views/Shared/_Technical_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold text-dark m-0"><i class="fa-solid fa-gears me-2 text-primary"></i>Technical Settings</h2>
+            <p class="text-muted">Configure your workspace preferences and account security.</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="settings-card shadow-sm border-0 h-100">
+                <div class="settings-card-header">
+                    <h5 class="fw-bold m-0"><i class="fa-solid fa-desktop me-2"></i>Interface Preferences</h5>
+                </div>
+                <div class="p-4">
+                    <div class="form-check form-switch mb-4 d-flex justify-content-between align-items-center ps-0">
+                        <div>
+                            <label class="fw-bold d-block">Dark Mode</label>
+                            <small class="text-muted">Adjust the interface to reduce eye strain.</small>
+                        </div>
+                        <input class="form-check-input ms-0" type="checkbox" id="darkModeToggle" style="width: 45px; height: 22px;">
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="fw-bold mb-2">Default Landing Page</label>
+                        <select class="form-select custom-focus">
+                            <option>Technical Dashboard</option>
+                            <option>Manage Orders</option>
+                            <option>Active Connections</option>
+                        </select>
+                    </div>
+
+                    <div class="form-check form-switch d-flex justify-content-between align-items-center ps-0">
+                        <div>
+                            <label class="fw-bold d-block">Sidebar Collapsed</label>
+                            <small class="text-muted">Start with a minimized sidebar by default.</small>
+                        </div>
+                        <input class="form-check-input ms-0" type="checkbox" style="width: 45px; height: 22px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="settings-card shadow-sm border-0 h-100">
+                <div class="settings-card-header">
+                    <h5 class="fw-bold m-0"><i class="fa-solid fa-bell me-2"></i>Notification Alerts</h5>
+                </div>
+                <div class="p-4">
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item border-0 px-0 mb-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">New Order Alerts</h6>
+                                    <small class="text-muted">Receive sound alerts for new feasibility requests.</small>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" checked>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="list-group-item border-0 px-0 mb-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Email Digest</h6>
+                                    <small class="text-muted">Daily summary of completed connections.</small>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="list-group-item border-0 px-0">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Security Alerts</h6>
+                                    <small class="text-muted">Notify me on login from new devices.</small>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" checked disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-12">
+            <div class="settings-card shadow-sm border-0">
+                <div class="p-4 d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <div class="settings-icon-box bg-navy-light text-navy me-3">
+                            <i class="fa-solid fa-earth-americas"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold m-0">Regional & Language</h5>
+                            <p class="text-muted small m-0">Set your timezone and preferred language.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <select class="form-select form-select-sm border-0 bg-light" style="width: 150px;">
+                            <option>English (US)</option>
+                            <option>Urdu</option>
+                        </select>
+                        <button class="btn btn-navy btn-sm px-4">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .settings-card {
+        background: #ffffff;
+        border-radius: 15px;
+        overflow: hidden;
+        transition: 0.3s;
+    }
+
+        .settings-card:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08) !important;
+        }
+
+    .settings-card-header {
+        background: #f8f9fa;
+        padding: 20px;
+        border-bottom: 1px solid #edf2f7;
+        color: #1a237e;
+    }
+
+    .settings-icon-box {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+    }
+
+    .bg-navy-light {
+        background: #e8eaf6;
+    }
+
+    .text-navy {
+        color: #1a237e;
+    }
+
+    .btn-navy {
+        background: #1a237e;
+        color: white;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+        .btn-navy:hover {
+            background: #d32f2f; /* Nexus Red hover */
+            color: white;
+        }
+
+    .custom-focus:focus {
+        border-color: #1a237e;
+        box-shadow: 0 0 0 0.2rem rgba(26, 35, 126, 0.1);
+    }
+
+    /* Switch Customization */
+    .form-check-input:checked {
+        background-color: #1a237e;
+        border-color: #1a237e;
+    }
+</style>

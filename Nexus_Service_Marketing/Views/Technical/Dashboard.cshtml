@@ -1,0 +1,225 @@
+﻿@{
+    ViewBag.Title = "Technical Dashboard";
+    Layout = "~/Views/Shared/_Technical_Layout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold text-dark m-0">Technical Operations Dashboard</h2>
+            <p class="text-muted small">Real-time status of network orders and active connections.</p>
+        </div>
+    </div>
+
+    <div class="row mb-4 g-3">
+        <div class="col-md-3">
+            <div class="nexus-stat-card border-warning-left shadow-sm">
+                <div class="stat-icon bg-warning-light"><i class="fa-solid fa-hourglass-half text-warning"></i></div>
+                <div class="stat-content">
+                    <h3 class="fw-bold m-0">@ViewBag.PendingFeasibility</h3>
+                    <p class="text-muted x-small mb-2 text-uppercase fw-bold">Pending Feasibility</p>
+                    <a asp-action="Orders" class="nexus-link text-warning">View Orders <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="nexus-stat-card border-info-left shadow-sm">
+                <div class="stat-icon bg-info-light"><i class="fa-solid fa-clipboard-check text-info"></i></div>
+                <div class="stat-content">
+                    <h3 class="fw-bold m-0">@ViewBag.ApprovedOrders</h3>
+                    <p class="text-muted x-small mb-2 text-uppercase fw-bold">Approved Orders</p>
+                    <a asp-action="Orders" class="nexus-link text-info">Process Now <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="nexus-stat-card border-success-left shadow-sm">
+                <div class="stat-icon bg-success-light"><i class="fa-solid fa-circle-check text-success"></i></div>
+                <div class="stat-content">
+                    <h3 class="fw-bold m-0">@ViewBag.ActiveConnections</h3>
+                    <p class="text-muted x-small mb-2 text-uppercase fw-bold">Active Connections</p>
+                    <a asp-action="Connections" class="nexus-link text-success">Manage All <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="nexus-stat-card border-danger-left shadow-sm">
+                <div class="stat-icon bg-danger-light"><i class="fa-solid fa-circle-xmark text-danger"></i></div>
+                <div class="stat-content">
+                    <h3 class="fw-bold m-0">@ViewBag.InactiveConnections</h3>
+                    <p class="text-muted x-small mb-2 text-uppercase fw-bold">Inactive Status</p>
+                    <a asp-action="Connections" class="nexus-link text-danger">Check Issues <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-7 mb-4">
+            <div class="nexus-chart-card shadow-sm border-0">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h6 class="fw-bold m-0 text-dark">Orders Status Analytics</h6>
+                    <div class="badge bg-light text-muted">Bar View</div>
+                </div>
+                <div style="height: 300px; position: relative;">
+                    <canvas id="ordersChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5 mb-4">
+            <div class="nexus-chart-card shadow-sm border-0">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h6 class="fw-bold m-0 text-dark">Connection Distribution</h6>
+                    <div class="badge bg-light text-muted">Doughnut View</div>
+                </div>
+                <div style="height: 300px; position: relative;">
+                    <canvas id="connectionsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Card Core Styling */
+    .nexus-stat-card {
+        background: #ffffff;
+        border-radius: 15px;
+        padding: 22px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        transition: 0.3s;
+        border: 1px solid #f1f3f5;
+    }
+
+        .nexus-stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+    .stat-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+    }
+
+    .nexus-link {
+        text-decoration: none;
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
+
+    .x-small {
+        font-size: 0.65rem;
+        letter-spacing: 0.5px;
+    }
+
+    /* Left Borders */
+    .border-warning-left {
+        border-left: 5px solid #ffc107;
+    }
+
+    .border-info-left {
+        border-left: 5px solid #17a2b8;
+    }
+
+    .border-success-left {
+        border-left: 5px solid #28a745;
+    }
+
+    .border-danger-left {
+        border-left: 5px solid #dc3545;
+    }
+
+    /* BG Colors */
+    .bg-warning-light {
+        background: #fff9db;
+    }
+
+    .bg-info-light {
+        background: #e3f2fd;
+    }
+
+    .bg-success-light {
+        background: #e6fffa;
+    }
+
+    .bg-danger-light {
+        background: #fff5f5;
+    }
+
+    .nexus-chart-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+    }
+</style>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Global Config to Stop Continuous Movement
+        Chart.defaults.animation = false;
+        Chart.defaults.font.family = "'Inter', 'Segoe UI', sans-serif";
+        Chart.defaults.color = "#888";
+
+        // Data from Controller
+        var ordersLabels = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(((IEnumerable<dynamic>)ViewBag.OrdersStatus).Select(o => o.Status)));
+        var ordersCounts = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(((IEnumerable<dynamic>)ViewBag.OrdersStatus).Select(o => o.Count)));
+        var connLabels = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(((IEnumerable<dynamic>)ViewBag.ConnectionsStatus).Select(c => c.Status)));
+        var connCounts = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(((IEnumerable<dynamic>)ViewBag.ConnectionsStatus).Select(c => c.Count)));
+
+        // --- Orders Bar Chart ---
+        new Chart(document.getElementById('ordersChart'), {
+            type: 'bar',
+            data: {
+                labels: ordersLabels,
+                datasets: [{
+                    data: ordersCounts,
+                    backgroundColor: ['#ffc107', '#17a2b8', '#28a745', '#dc3545'],
+                    borderRadius: 8,
+                    barThickness: 35
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, grid: { display: false } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // --- Connections Doughnut Chart ---
+        new Chart(document.getElementById('connectionsChart'), {
+            type: 'doughnut',
+            data: {
+                labels: connLabels,
+                datasets: [{
+                    data: connCounts,
+                    backgroundColor: ['#28a745', '#ffc107', '#dc3545', '#17a2b8'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '75%',
+                plugins: {
+                    legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20 } }
+                }
+            }
+        });
+    </script>
+}

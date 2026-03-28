@@ -1,0 +1,131 @@
+﻿@{
+    Layout = "~/Views/Shared/_Technical_Layout.cshtml";
+}
+@model FeasibilityCheck
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="nexus-form-card shadow-lg border-0">
+                <div class="nexus-card-header text-center">
+                    <div class="icon-box mb-3">
+                        <i class="fa-solid fa-map-location-dot fa-2x"></i>
+                    </div>
+                    <h3 class="fw-bold m-0">Feasibility Check</h3>
+                    <p class="text-white-50 small">Order Reference: #@Model.OrderId</p>
+                </div>
+
+                <div class="nexus-card-body p-4 p-md-5">
+                    <form asp-action="Feasibility" method="post">
+                        <input type="hidden" asp-for="OrderId" />
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-dark">
+                                <i class="fa-solid fa-signal me-2 text-primary"></i>Is Area Feasible?
+                            </label>
+                            <div class="nexus-custom-select">
+                                <select asp-for="IsFeasible" class="form-select custom-focus">
+                                    <option value="true">✅ Yes, Area is Feasible</option>
+                                    <option value="false">❌ No, Not Feasible</option>
+                                </select>
+                            </div>
+                            <small class="text-muted">Confirm if ISP infrastructure is available at the customer location.</small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-dark">
+                                <i class="fa-solid fa-comment-dots me-2 text-primary"></i>Technical Remarks
+                            </label>
+                            <textarea asp-for="Remarks" 
+                                      class="form-control custom-focus" 
+                                      rows="4" 
+                                      placeholder="Write details about cable length, DP availability, or reasons for rejection..."></textarea>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn nexus-btn-primary py-3">
+                                <i class="fa-solid fa-paper-plane me-2"></i> Submit Feasibility Report
+                            </button>
+                            <a asp-action="Orders" class="btn btn-link text-muted text-decoration-none">
+                                <i class="fa-solid fa-arrow-left me-1"></i> Back to Orders
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* --- Modern Form Card Styling --- */
+    .nexus-form-card {
+        background: #ffffff;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .nexus-card-header {
+        background: linear-gradient(135deg, #1a237e 0%, #0d47a1 100%);
+        padding: 40px 20px;
+        color: white;
+    }
+
+    .icon-box {
+        background: rgba(255, 255, 255, 0.2);
+        width: 70px;
+        height: 70px;
+        line-height: 70px;
+        margin: 0 auto;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* --- Input Styling --- */
+    .custom-focus:focus {
+        border-color: #1a237e;
+        box-shadow: 0 0 0 0.25rem rgba(26, 35, 126, 0.1);
+    }
+
+    .form-label {
+        font-size: 0.95rem;
+        margin-bottom: 10px;
+    }
+
+    .form-control, .form-select {
+        border-radius: 10px;
+        padding: 12px 15px;
+        border: 1px solid #dee2e6;
+        background-color: #f8f9fa;
+    }
+
+    /* --- Button Styling --- */
+    .nexus-btn-primary {
+        background: #1a237e;
+        color: white;
+        border-radius: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        border: none;
+    }
+
+    .nexus-btn-primary:hover {
+        background: #d32f2f; /* Nexus Red hover effect */
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(211, 47, 47, 0.3);
+    }
+
+    /* Animation */
+    @@keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nexus-form-card {
+        animation: fadeInUp 0.5s ease-out;
+    }

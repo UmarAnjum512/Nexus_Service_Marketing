@@ -1,0 +1,203 @@
+﻿@{
+    Layout = "~/Views/Shared/_Technical_Layout.cshtml";
+}
+@model IEnumerable<Order>
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark m-0">Work Orders</h2>
+            <p class="text-muted small">Manage feasibility checks and connection activations.</p>
+        </div>
+        <div class="search-box">
+            <div class="input-group">
+                <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                <input type="text" class="form-control border-start-0 ps-0" placeholder="Search orders...">
+            </div>
+        </div>
+    </div>
+
+    <div class="nexus-table-card shadow-sm">
+        <div class="table-responsive">
+            <table class="table nexus-table align-middle">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer Details</th>
+                        <th>Service Type</th>
+                        <th>Current Status</th>
+                        <th class="text-center">Technical Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var o in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold text-navy">#@o.OrderId</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar-circle me-2">@o.Customer.FullName.Substring(0, 1)</div>
+                                    <div>
+                                        <div class="fw-bold text-dark">@o.Customer.FullName</div>
+                                        <div class="text-muted x-small">ID: @o.Customer.CustomerId</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="service-tag">
+                                    <i class="fa-solid fa-wire-group me-1"></i> @o.ConnectionType
+                                </span>
+                            </td>
+                            <td>
+                                @if (o.Status == "Pending")
+                                {
+                                    <span class="badge badge-soft-warning"><i class="fa-solid fa-clock me-1"></i> Pending</span>
+                                }
+                                else if (o.Status == "Approved")
+                                {
+                                    <span class="badge badge-soft-success"><i class="fa-solid fa-check-double me-1"></i> Approved</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-soft-secondary">@o.Status</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a asp-action="Feasibility"
+                                       asp-route-orderId="@o.OrderId"
+                                       class="btn-action btn-feasibility"
+                                       title="Feasibility Check">
+                                        <i class="fa-solid fa-map-location-dot"></i> <span>Feasibility</span>
+                                    </a>
+
+                                    @if (o.Status == "Approved")
+                                    {
+                                        <a asp-action="ActivateConnection"
+                                           asp-route-orderId="@o.OrderId"
+                                           class="btn-action btn-activate"
+                                           title="Activate Connection">
+                                            <i class="fa-solid fa-bolt"></i> <span>Activate</span>
+                                        </a>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Table Card Styling */
+    .nexus-table-card {
+        background: #ffffff;
+        border-radius: 12px;
+        border: 1px solid #eef0f2;
+        overflow: hidden;
+    }
+
+    .nexus-table thead th {
+        background: #f8f9fa;
+        color: #1a237e;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        padding: 15px 20px;
+        border-bottom: 2px solid #edf2f7;
+    }
+
+    .nexus-table tbody td {
+        padding: 15px 20px;
+        border-bottom: 1px solid #f1f3f5;
+    }
+
+    /* Avatar UI */
+    .avatar-circle {
+        width: 35px;
+        height: 35px;
+        background: #e8eaf6;
+        color: #1a237e;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 0.8rem;
+    }
+
+    /* Service Tags */
+    .service-tag {
+        background: #f1f3f5;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        color: #495057;
+        font-weight: 500;
+    }
+
+    /* Soft Badges */
+    .badge-soft-warning {
+        background: #fff9db;
+        color: #f08c00;
+        padding: 6px 12px;
+    }
+
+    .badge-soft-success {
+        background: #ebfbee;
+        color: #2b8a3e;
+        padding: 6px 12px;
+    }
+
+    .badge-soft-secondary {
+        background: #f8f9fa;
+        color: #868e96;
+        padding: 6px 12px;
+    }
+
+    /* Modern Action Buttons */
+    .btn-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 15px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: all 0.3s;
+        border: none;
+    }
+
+    .btn-feasibility {
+        background: #fff4e6;
+        color: #fd7e14;
+    }
+
+        .btn-feasibility:hover {
+            background: #fd7e14;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .btn-activate {
+        background: #ebfbee;
+        color: #40c057;
+    }
+
+        .btn-activate:hover {
+            background: #40c057;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .text-navy {
+        color: #1a237e;
+    }
+
+    .x-small {
+        font-size: 0.75rem;
+    }
+</style>
